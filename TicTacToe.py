@@ -1,7 +1,6 @@
 import random
 #This is Tic Tac Toe with another player
-Grid = True
-win = "X"
+Grid = "Nothing"
 bot = "O"
 player = "X"
 playerturn = True
@@ -45,51 +44,96 @@ def showGrid():
        
 while win == "no":
     if playerturn == True:
-        if Grid == True:
+        if Grid == "Nothing":
             Grid = input("Select a grid : ")
+            if not Grid.isnumeric():
+                print("That imput is invalid")
+                Grid = True
+                continue
+            else:
+                Grid = int(Grid) - 1
         else:
-            print(f"You are playing in grid {Grid}")
+            print(f"You are playing in grid {Grid  + 1}")
         selected = input("Select a square : ")
-        if Grid == "1":
+        if not selected.isnumeric():
+            print("That imput is invalid")
+            continue
+        else:
+            selected = int(selected) - 1
+        if Grid == 0:
             index = 0
             for squares in table :
                 for cell in squares1: 
                     index = index + 1
-                    if cell == " " and selected == str(index):
-                        Grid = str(index)
+                    if cell == " " and selected == index:
+                        Grid = index
                         squares1[index] = player
-            showGrid()
-
-        if Grid == "2":
-            if squares2[0] == " " and selected == "1":
-                squares2[0] = player
-                Grid = "1"
-            elif squares2[1] == " " and selected == "2":
-                squares2[1] = player
-                Grid = "2"
-            elif squares2[2] == " " and selected == "3":
-                squares2[2] = player
-                Grid = "3"
-            elif squares2[3] == " " and selected == "4":
-                squares2[3] = player
-                Grid = "4"
-            elif squares2[4] == " " and selected == "5":
-                squares2[4] = player
-                Grid = "5"
-            elif squares2[5] == " " and selected == "6":
-                squares2[5] = player
-                Grid = "6"
-            elif squares2[6] == " " and selected == "7":
-                squares2[6] = player
-                Grid = "7"
-            elif squares2[7] == " " and selected == "8":
-                squares2[7] = player
-                Grid = "8"
-            elif squares2[8] == " " and selected == "9":
-                squares2[8] = player
-                Grid = "9"
-            else:
-                print("That imput is invalid")
+        elif Grid == 1:
+            index = 0
+            for squares in table :
+                for cell in squares2: 
+                    index = index
+                    if cell == " " and selected == index:
+                        Grid = index
+                        squares2[index] = player
+        elif Grid == 2:
+            index = 0
+            for squares in table :
+                for cell in squares3: 
+                    index = index + 1
+                    if cell == " " and selected == index:
+                        Grid = index
+                        squares3[index] = player
+        elif Grid == 3:
+            index = 0
+            for squares in table :
+                for cell in squares4: 
+                    index = index + 1
+                    if cell == " " and selected == index:
+                        Grid = index
+                        squares4[index] = player
+        elif Grid == 4:
+            index = 0
+            for squares in table :
+                for cell in squares5: 
+                    index = index + 1
+                    if cell == " " and selected == index:
+                        Grid = index
+                        squares5[index] = player
+        elif Grid == 5:
+            index = 0
+            for squares in table :
+                for cell in squares6: 
+                    index = index + 1
+                    if cell == " " and selected == index:
+                        Grid = index
+                        squares6[index] = player
+        elif Grid == 6:
+            index = 0
+            for squares in table :
+                for cell in squares7: 
+                    index = index + 1
+                    if cell == " " and selected == index:
+                        Grid = index
+                        squares7[index] = player
+        elif Grid == 7:
+            index = 0
+            for squares in table :
+                for cell in squares8: 
+                    index = index + 1
+                    if cell == " " and selected == index:
+                        Grid = index
+                        squares8[index] = player
+        elif Grid == 8:
+            index = 0
+            for squares in table :
+                for cell in squares9: 
+                    index = index + 1
+                    if cell == " " and selected == index:
+                        Grid = index
+                        squares9[index] = player
+        else:
+            print("That imput is invalid")
             continue
         if Grid == "3":
             if squares3[0] == " " and selected == "1":
@@ -121,69 +165,8 @@ while win == "no":
                 Grid = "9"
             else:
                 print("That imput is invalid")
-            continue
-        if Grid == "4":
-            if squares4[0] == " " and selected == "1":
-                squares4[0] = player
-                Grid = "1"
-            elif squar4s3[1] == " " and selected == "2":
-                squares4[1] = player
-                Grid = "2"
-            elif squares4[2] == " " and selected == "3":
-                squares4[2] = player
-                Grid = "3"
-            elif squares4[3] == " " and selected == "4":
-                squares4[3] = player
-                Grid = "4"
-            elif squares4[4] == " " and selected == "5":
-                squares4[4] = player
-                Grid = "5"
-            elif squares4[5] == " " and selected == "6":
-                squares4[5] = player
-                Grid = "6"
-            elif squares4[6] == " " and selected == "7":
-                squares4[6] = player
-                Grid = "7"
-            elif squares4[7] == " " and selected == "8":
-                squares4[7] = player
-                Grid = "8"
-            elif squares4[8] == " " and selected == "9":
-                squares4[8] = player
-                Grid = "9"
-            else:
-                print("That imput is invalid")
-            continue
-        if Grid == "5":
-            if squares5[0] == " " and selected == "1":
-                squares3[0] = player
-                Grid = "1"
-            elif squar5s3[1] == " " and selected == "2":
-                squares3[1] = player
-                Grid = "2"
-            elif squares3[2] == " " and selected == "3":
-                squares5[2] = player
-                Grid = "3"
-            elif squares3[3] == " " and selected == "4":
-                squares5[3] = player
-                Grid = "4"
-            elif squares3[4] == " " and selected == "5":
-                squares5[4] = player
-                Grid = "5"
-            elif squares3[5] == " " and selected == "6":
-                squares5[5] = player
-                Grid = "6"
-            elif squares3[6] == " " and selected == "7":
-                squares5[6] = player
-                Grid = "7"
-            elif squares3[7] == " " and selected == "8":
-                squares5[7] = player
-                Grid = "8"
-            elif squares3[8] == " " and selected == "9":
-                squares5[8] = player
-                Grid = "9"
-            else:
-                print("That imput is invalid")
-            continue
+                continue
+
         showGrid()
 #Checks for 3 in a row
     if squares[0] == player and squares[1] == player and squares[2] == player or squares[3] == player and squares[4] == player and squares[5] == player or squares[6] == player and squares[7] == player and squares[8] == player or squares[0] == player and squares[3] == player and squares[6] == player or squares[1] == player and squares[4] == player and squares[7] == player or squares[2] == player and squares[5] == player and squares[8] == player or squares[0] == player and squares[4] == player and squares[8] == player or squares[2] == player and squares[4] == player and squares[6] == player:
